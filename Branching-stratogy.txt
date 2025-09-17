@@ -1,0 +1,98 @@
+Here’s a clear explanation of a **GitHub Branching Strategy** (the way you described: **main → uat → dev → feature branches**).
+
+---
+
+## 🔀 What is a Branching Strategy?
+
+A **branching strategy** is a standard way your team creates, names, and merges branches.
+It ensures everyone works in parallel without breaking production, and changes flow smoothly from development to production.
+
+---
+
+## 📝 Your Branches
+
+| Branch       | Purpose                                                                                         |
+| ------------ | ----------------------------------------------------------------------------------------------- |
+| **main**     | Production-ready code. Only tested/approved code lives here.                                    |
+| **uat**      | User Acceptance Testing environment. Code from `dev` is merged here for QA/business testing.    |
+| **dev**      | Development integration. All features merge here first for integration and developer testing.   |
+| **feature/** | One branch per new feature or bug fix. Developers do their work here. Example: `feature/login`. |
+
+---
+
+## 🔄 Workflow Steps
+
+### 1️⃣ Start a Feature
+
+Create a new branch from `dev`:
+
+```bash
+git checkout dev
+git checkout -b feature/<feature-name>
+```
+
+Do your work → commit → push:
+
+```bash
+git add .
+git commit -m "Implement <feature-name>"
+git push origin feature/<feature-name>
+```
+
+### 2️⃣ Merge Feature → dev
+
+When feature is complete:
+
+* Open a **Pull Request (PR)** from `feature/<feature-name>` → `dev`.
+* Code review + tests run automatically.
+* Merge into `dev`.
+
+### 3️⃣ Merge dev → uat
+
+When `dev` is stable:
+
+```bash
+git checkout uat
+git merge dev
+git push origin uat
+```
+
+QA tests in `uat`. Bugs are fixed via new feature branches → merge back to `dev`.
+
+### 4️⃣ Merge uat → main
+
+After successful UAT:
+
+```bash
+git checkout main
+git merge uat
+git push origin main
+```
+
+This deploys to production.
+
+---
+
+## 📊 Visual Flow
+
+```
+feature/*  →  dev  →  uat  →  main
+```
+
+* **feature/** = isolated work branches
+* **dev** = integration/testing by developers
+* **uat** = acceptance testing by QA/business
+* **main** = production/stable
+
+---
+
+## ✅ Benefits of This Strategy
+
+* Safe production branch
+* Clear stages of testing
+* Parallel feature development
+* Easy rollbacks if needed
+
+---
+
+Would you like me to **draw a diagram (image)** of this flow so you can put it in your documentation or presentation?
